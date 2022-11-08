@@ -11,7 +11,7 @@ import { Link } from "react-router-dom";
 import Footer from "../components/Footer";
 import Header from "../components/Header";
 import ProjectRepository from "../repositories/ProjectRepository";
-import "./../style/pages/Claim.css";
+import styles from "./../style/pages/Claim.module.css";
 
 export default function Claim(): JSX.Element {
   const [loading, setLoading] = useState<boolean>(true);
@@ -50,28 +50,28 @@ export default function Claim(): JSX.Element {
   }
 
   if (loading) {
-    return <div className="loading-spinner"></div>;
+    return <div className={styles["loading-spinner"]}></div>;
   }
 
   return (
-    <div className="claim">
+    <div className={styles["claim"]}>
       <Header />
-      {errorMsg && <div className="error-banner">{errorMsg}</div>}
-      <div className="claim-content">
-        <div className="claim-header">
+      {errorMsg && <div className={styles["error-banner"]}>{errorMsg}</div>}
+      <div className={styles["claim-content"]}>
+        <div className={styles["claim-header"]}>
           <Link to="/">
             <ArrowBackIos />
           </Link>
-          <h1 className="claim-title">Claim Token</h1>
+          <h1 className={styles["claim-title"]}>Claim Token</h1>
         </div>
-        <p className="claim-description">
+        <p className={styles["claim-description"]}>
           Please make sure to store this token safely, as only one token can be
           generated per project and you will not be able to claim it again.
         </p>
-        <FormControl className="claim-form">
+        <FormControl className={styles["claim-form"]}>
           <InputLabel id="project-label">Project</InputLabel>
           <Select
-            className="project-select"
+            className={styles["project-select"]}
             labelId="project-label"
             onChange={(e) => setProject(e.target.value)}
             value={project}
@@ -90,7 +90,7 @@ export default function Claim(): JSX.Element {
 
           {token && (
             <TextField
-              className="token-output"
+              className={styles["token-output"]}
               label="Token"
               inputProps={{
                 readOnly: true,
@@ -101,12 +101,16 @@ export default function Claim(): JSX.Element {
             </TextField>
           )}
 
-          <button className="claim-button" type="submit" onClick={claim}>
+          <button
+            className={styles["claim-button"]}
+            type="submit"
+            onClick={claim}
+          >
             Claim
           </button>
         </FormControl>
       </div>
-      <div className="footer-container">
+      <div className={styles["footer-container"]}>
         <Footer />
       </div>
     </div>
